@@ -1,0 +1,3 @@
+An OCSF-shaped event class for agent tool calls, then 10–15 Sigma rules against it. Candidates: repeated injection patterns within one session, denied tool calls exceeding a session threshold, credentials or secrets appearing in prompt text, retrieval volume anomalies, first-seen tool for a given agent identity, tool-call sequences that never co-occur in normal operation.
+
+Every rule ships with its false-positive note.
