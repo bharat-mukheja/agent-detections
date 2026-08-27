@@ -1,0 +1,14 @@
+name: agent runtime OCSF to Splunk
+priority: 10
+transformations:
+  - id: aos_field_mapping
+    type: field_name_mapping
+    mapping:
+      unmapped.aos.tool_name: aos_tool_name
+      unmapped.aos.session_id: aos_session_id
+      unmapped.aos.turn: aos_turn
+      status_id: ocsf_status_id
+      actor.session.uid: actor_session_uid
+    rule_conditions:
+      - type: logsource
+        product: agent_runtime
