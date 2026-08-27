@@ -1,0 +1,18 @@
+time                        1756308412
+class_uid                   6003
+activity_id                 <int>          # Create/Read/Update/Delete/Other
+status_id                   1 | 2          # 1 Success, 2 Failure
+api.operation               "invoke_tool"
+api.service.name            <mcp server name>
+actor.user.uid              <human principal, if any>
+actor.session.uid           <session id>
+actor.invoked_by            <orchestrator>
+src_endpoint.ip             ...
+metadata.product.name       ...
+unmapped.aos.tool_name      ...
+unmapped.aos.tool_arguments {...}
+unmapped.aos.session_id     ...
+unmapped.aos.turn           <int>
+unmapped.aos.step           <int>
+unmapped.aos.model          ...
+unmapped.aos.reasoning      <free text>

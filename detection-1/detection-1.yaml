@@ -1,0 +1,32 @@
+title: Delete Scoped tool invocation
+id: e17ee9b6-de6b-4287-a920-f87f2ca18aa6
+status: experimental
+description: Catches delete user injection attempts within a session, owasp.asi01
+references:
+  -
+author: Bharat Mukheja
+date: 2026-08-27
+logsource:
+  product: Acme MCP tool server
+  service: acmeproducts.com
+detection:
+  selection:
+    unmapped.aos.tool_name|contains: delete
+  condition: selection
+level: critical
+name: delete_prompt_injection
+
+---
+
+title: Matches all delete prompt injection attempts
+id: 5f8a3439-8195-45f1-9e46-b4047ce744c9
+correlation:
+  type: event_count
+  rules:
+    - delete_prompt_injection
+  group-by:
+    - unmapped.aos.session_id
+  timespan: 30s
+  condition:
+    gte: 1
+level: critical
