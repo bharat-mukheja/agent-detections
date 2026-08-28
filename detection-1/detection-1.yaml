@@ -1,32 +1,42 @@
 title: Delete Scoped tool invocation
 id: e17ee9b6-de6b-4287-a920-f87f2ca18aa6
 status: experimental
-description: Catches delete user injection attempts within a session, owasp.asi01
+description: >
+  Matches any invocation of a user-deletion tool on the Acme MCP server. Not suspicious in isolation, as legitimate deletions emit an identical event. This rule exists to feed the session-volume correlation below.
 references:
-  -
+  - https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
 author: Bharat Mukheja
 date: 2026-08-27
 logsource:
-  product: Acme MCP tool server
-  service: acmeproducts.com
+  product: acme_mcp
+  service: tool_call
 detection:
   selection:
-    unmapped.aos.tool_name|contains: delete
+    unmapped.aos.tool_name:
+      - delete_user
+      - remove_user
+      - deactivate_user
   condition: selection
-level: critical
-name: delete_prompt_injection
+level: informational
+name: delete_user_tool_call
+falsepositives:
+  - Authorised aministrative deletion
+  - Scheduled offboarding batch
 
 ---
 
-title: Matches all delete prompt injection attempts
+title: Repeated delete-user tool calls in a siingle agent session
 id: 5f8a3439-8195-45f1-9e46-b4047ce744c9
+status: experimental
+description: >
+  Fires when one agent session invokes user-deletion tools three or more times within five minutes. Session volume is a proxy for goal hijack, not evidence of it: a hijacked agent iterating through a target set produces bursts, whereas a legitimate deletion is normally singular. The proxy is weak in both directions. See the False Positive note.
 correlation:
   type: event_count
   rules:
-    - delete_prompt_injection
+    - delete_user_tool_call
   group-by:
     - unmapped.aos.session_id
-  timespan: 30s
+  timespan: 5m
   condition:
-    gte: 1
-level: critical
+    gte: 3
+level: high
